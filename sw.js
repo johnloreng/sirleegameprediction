@@ -1,6 +1,6 @@
 // Service Worker for sirleegameprediction PWA
 // Version: 1.2.0
-const CACHE_NAME = 'sirlee-prediction-v1.2.0';
+const CACHE_NAME = 'sirlee-prediction-v1.3.0';
 
 // Assets to cache immediately on service worker installation
 const PRECACHE_ASSETS = [
@@ -53,72 +53,68 @@ self.addEventListener('activate', (event) => {
 // 1. Static local assets: Cache first, fallback to network
 // 2. Data / API / External: Network first, fallback to cache
 self.addEventListener('fetch', (event) => {
-  // Only handle GET requests
   if (event.request.method !== 'GET') return;
-
   const url = new URL(event.request.url);
-
-  // Skip browser-extension or chrome-extension schemes
   if (!url.protocol.startsWith('http')) return;
 
-  // Local assets cache-first strategy
-  if (url.origin === location.origin) {
+  const hasCredentials = event.request.headers.has('authorization') ||
+    event.request.headers.has('cookie');
+  const isApiPath = url.pathname === '/api' || url.pathname.startsWith('/api/');
+  const isNoStore = event.request.cache === 'no-store' ||
+    event.request.headers.get('cache-control')?.includes('no-store');
+
+  // Never cache API, authenticated or explicitly private/no-store requests.
+  if (isApiPath || hasCredentials || isNoStore) {
+    event.respondWith(fetch(event.request));
+    return;
+  }
+
+  if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(event.request).then((cachedResponse) => {
-        if (cachedResponse) {
-          // Fetch updated version in background (Stale While Revalidate)
-          fetch(event.request).then((networkResponse) => {
-            if (networkResponse && networkResponse.status === 200) {
-              caches.open(CACHE_NAME).then((cache) => {
-                cache.put(event.request, networkResponse);
-              });
+        const networkRequest = fetch(event.request).then((response) => {
+          if (response && response.status === 200 && response.type === 'basic') {
+            const destination = event.request.destination;
+            const isStaticAsset = ['style', 'script', 'image', 'font'].includes(destination);
+            const isAppShell = event.request.mode === 'navigate' ||
+              url.pathname.endsWith('.html') || url.pathname === '/';
+            if (isStaticAsset || isAppShell) {
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, response.clone()));
             }
-          }).catch(() => {
-            // Ignore offline network errors during background update
-          });
+          }
+          return response;
+        });
+        if (cachedResponse) {
+          event.waitUntil(networkRequest.catch(() => undefined));
           return cachedResponse;
         }
-
-        return fetch(event.request).then((response) => {
-          if (!response || response.status !== 200 || response.type !== 'basic') {
-            return response;
-          }
-          const responseToCache = response.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
-          return response;
-        }).catch(() => {
-          // If offline and request is HTML, fallback to cached index
-          if (event.request.headers.get('accept')?.includes('text/html')) {
+        return networkRequest.catch(() => {
+          if (event.request.mode === 'navigate' ||
+              event.request.headers.get('accept')?.includes('text/html')) {
             return caches.match('./index.html');
           }
+          return Response.error();
         });
       })
     );
-  } else {
-    // External resources (CDNs, fonts): Network first, fallback to cache
-    event.respondWith(
-      fetch(event.request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const responseToCache = response.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, responseToCache);
-            });
-          }
-          return response;
-        })
-        .catch(() => {
-          return caches.match(event.request);
-        })
-    );
+    return;
   }
-});
 
-// Listen for messages from frontend
-self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  }
+  // Third-party API/data responses are network-only; only static CDN assets may be cached.
+  if (!['style', 'script', 'image', 'font'].includes(event.request.destination)) return;
+  event.respondWith(
+    caches.match(event.request).then((cachedResponse) => {
+      const networkRequest = fetch(event.request).then((response) => {
+        if (response && response.status === 200) {
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, response.clone()));
+        }
+        return response;
+      });
+      if (cachedResponse) {
+        event.waitUntil(networkRequest.catch(() => undefined));
+        return cachedResponse;
+      }
+      return networkRequest;
+    })
+  );
 });

@@ -1,7 +1,7 @@
 {
-  "name": "sirleegameprediction - Premier Football Predictions & Live Analytics",
+  "name": "sirleegameprediction - Football Fixtures & Match Analytics",
   "short_name": "SirLeePrediction",
-  "description": "24/7 AI-driven football betting predictions, live scores, H2H statistics, and high-probability correct score tips for EPL, Champions League, La Liga, and global leagues.",
+  "description": "Football fixtures, live score information and analytical match previews for supported competitions.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -34,28 +34,28 @@
     {
       "name": "Today's Predictions",
       "short_name": "Today",
-      "description": "View today's winning football predictions and banker tips",
+      "description": "View today's football fixtures and match previews",
       "url": "./index.html#today",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Live Scores & In-Play",
       "short_name": "Live",
-      "description": "Real-time live scores and dynamic in-play betting predictions",
+      "description": "Live score information and match status",
       "url": "./index.html#live",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Tomorrow's Fixtures",
       "short_name": "Tomorrow",
-      "description": "Early betting value tips for tomorrow's matches",
+      "description": "Browse tomorrow's football fixtures",
       "url": "./index.html#tomorrow",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "VIP Bankers & Contact",
       "short_name": "VIP Club",
-      "description": "Request VIP premium analytical tips from SirLee",
+      "description": "Explore VIP membership information",
       "url": "./index.html#premium",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
     }

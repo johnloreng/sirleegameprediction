@@ -1530,12 +1530,44 @@ const LEAGUE_STANDINGS = {
 };
 
 
+// Disable legacy seeded match tips and derived statistics until provider-backed records exist.
+[TODAY_MATCHES, TOMORROW_MATCHES, LIVE_MATCHES].forEach((matches) => {
+  matches.forEach((match) => {
+    match.isBanker = false;
+    match.badgeText = '';
+    if (match.homeTeam) {
+      match.homeTeam.xG = null;
+      match.homeTeam.rank = null;
+      match.homeTeam.stats = null;
+    }
+    if (match.awayTeam) {
+      match.awayTeam.xG = null;
+      match.awayTeam.rank = null;
+      match.awayTeam.stats = null;
+    }
+    match.stats = null;
+    match.prediction = {
+      primary: 'Analysis pending',
+      probability: 'Not available',
+      primaryType: null,
+      correctScore: 'Not available',
+      averageGoals: 'Not available',
+      averageGoalsOdds: null,
+      btts: 'Not available',
+      fullGameScore: 'Analysis pending',
+      confidenceRating: 0,
+      confidenceText: 'Model validation pending',
+      reasoning: 'Legacy sample prediction disabled pending verified source data and a validated model.'
+    };
+  });
+});
+
 const WIN_RATE_STATS = {
-  overallAccuracy: '88.4%',
-  bankersHitRate: '94.2%',
-  todayHits: '30 / 45',
-  streak: '7-Day Winning Run',
-  yesterdayResult: '15 of 17 Predictions Won (88.2%)'
+  overallAccuracy: 'Not measured',
+  bankersHitRate: 'Not measured',
+  todayHits: 'Not measured',
+  streak: 'No verified streak',
+  yesterdayResult: 'No verified result'
 };
 
 // Universal export for browser and Node.js environments
