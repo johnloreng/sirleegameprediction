@@ -47,3 +47,19 @@ ruff check backend tests
 Tests require no live football-data.org token or payment credentials. Provider and payment integrations are later phases.
 
 Never commit `.env`, real credentials or database passwords.
+
+## Database migrations
+
+After setting `DATABASE_URL`, apply migrations with:
+
+```bash
+alembic upgrade head
+```
+
+After adding a SQLAlchemy model, generate a migration with:
+
+```bash
+alembic revision --autogenerate -m "describe change"
+```
+
+Review every generated migration before applying it.
