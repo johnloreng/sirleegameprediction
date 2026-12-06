@@ -1542,7 +1542,12 @@ const LEAGUE_STANDINGS = {
     if (match.awayTeam) {
       match.awayTeam.xG = null;
       match.awayTeam.rank = null;
+      match.awayTeam.stats = null;
     }
+    if (match.homeTeam) {
+      match.homeTeam.stats = null;
+    }
+    match.stats = null;
     match.prediction = {
       primary: 'Analysis pending',
       probability: 'Not available',
