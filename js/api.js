@@ -4,7 +4,6 @@
 const API_CONFIG = {
   // Sports API Configuration: Real-time ESPN Open API (no key required), API-Football, or Mock
   footballApiProvider: 'realtime', // 'realtime' | 'api-football' | 'mock'
-  apiKeyFootball: '',              // RapidAPI or API-Sports key (optional override)
   
   // Real-time ESPN Open Soccer Endpoints
   espnBaseUrl: 'https://site.api.espn.com/apis/site/v2/sports/soccer',
@@ -52,7 +51,8 @@ const API_CONFIG = {
 class FootballDataService {
   constructor() {
     this.provider = (typeof localStorage !== 'undefined' ? localStorage.getItem('sirlee_api_provider') : null) || API_CONFIG.footballApiProvider;
-    this.apiKey = (typeof localStorage !== 'undefined' ? localStorage.getItem('sirlee_api_key') : null) || API_CONFIG.apiKeyFootball;
+    // Legacy browser-stored API keys are not secure; remove them and use backend secrets only.
+    if (typeof localStorage !== 'undefined') localStorage.removeItem('sirlee_api_key');
     
     // In-memory cache by date key (YYYY-MM-DD)
     this.dateCache = {};
