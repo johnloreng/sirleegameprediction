@@ -1176,92 +1176,15 @@ class PredictionArchiveService {
     ];
   }
 
-  // Retrieve all archived matches with optional filtering
-  static getArchivedMatches(filters = {}) {
-    let list = [];
-    if (typeof localStorage !== 'undefined') {
-      try {
-        const stored = localStorage.getItem(PredictionArchiveService.STORAGE_KEY);
-        if (stored) {
-          list = JSON.parse(stored) || [];
-        }
-      } catch (e) {
-        console.warn('Archive localStorage parse error:', e);
-      }
-    }
-
-    // Seed if empty
-    if (!list || list.length < 5) {
-      const seed = PredictionArchiveService.getInitialSeed();
-      list = [...seed, ...(list || [])];
-      // Save back
-      if (typeof localStorage !== 'undefined') {
-        try {
-          localStorage.setItem(PredictionArchiveService.STORAGE_KEY, JSON.stringify(list));
-        } catch (e) {}
-      }
-    }
-
-    // Apply Filters
-    const { outcome = 'all', league = 'all', date = 'all', search = '' } = filters;
-
-    return list.filter(m => {
-      // Outcome Filter
-      if (outcome === 'won' && m.resultStatus !== 'WON') return false;
-      if (outcome === 'lost' && m.resultStatus !== 'LOST') return false;
-      if (outcome === 'banker' && !m.isBanker) return false;
-      if (outcome === 'exact' && (!m.evaluation || !m.evaluation.isExactScore)) return false;
-
-      // League Filter
-      if (league !== 'all' && m.leagueId !== league) return false;
-
-      // Date Filter
-      if (date !== 'all' && m.matchDateStr !== date) return false;
-
-      // Search Query
-      if (search) {
-        const q = search.toLowerCase();
-        const text = `${m.homeTeam.name} ${m.awayTeam.name} ${m.leagueName} ${m.prediction.primary} ${m.prediction.correctScore} ${m.homeScore}-${m.awayScore}`.toLowerCase();
-        if (!text.includes(q)) return false;
-      }
-
-      return true;
-    });
+  // Legacy browser-local records are hidden until they can be independently verified.
+  // The original localStorage values are left untouched for forensic/reference purposes.
+  static getArchivedMatches(_filters = {}) {
+    return [];
   }
 
-  // Record newly completed matches from API into persistent archive
-  static recordCompletedMatches(completedMatches) {
-    if (!completedMatches || completedMatches.length === 0) return;
-    let existing = [];
-    if (typeof localStorage !== 'undefined') {
-      try {
-        const stored = localStorage.getItem(PredictionArchiveService.STORAGE_KEY);
-        if (stored) existing = JSON.parse(stored) || [];
-      } catch (e) {}
-    }
-
-    if (existing.length === 0) {
-      existing = PredictionArchiveService.getInitialSeed();
-    }
-
-    const seenIds = new Set(existing.map(m => m.id));
-    let added = 0;
-
-    completedMatches.forEach(m => {
-      if (m.isCompleted && m.evaluation && !seenIds.has(m.id)) {
-        seenIds.add(m.id);
-        existing.unshift(m);
-        added++;
-      }
-    });
-
-    if (added > 0 && typeof localStorage !== 'undefined') {
-      try {
-        localStorage.setItem(PredictionArchiveService.STORAGE_KEY, JSON.stringify(existing));
-      } catch (e) {}
-    }
-
-    return existing;
+  // Do not create local-only result records; the verified backend ledger will own settlement.
+  static recordCompletedMatches(_completedMatches) {
+    return;
   }
 
   // Calculate high-level KPI performance statistics for client proof
