@@ -39,7 +39,6 @@ uvicorn app.main:app --reload --port 8000
 ```bash
 pytest -q
 ruff check .
-ruff format --check .
 ```
 
 Tests use an isolated in-memory SQLite database and do not require a running PostgreSQL server or live third-party API.
