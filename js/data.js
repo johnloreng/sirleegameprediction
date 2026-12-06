@@ -1530,12 +1530,14 @@ const LEAGUE_STANDINGS = {
 };
 
 
+// Legacy frontend seed data has no auditable prediction ledger.
+// Do not display these values as verified performance statistics.
 const WIN_RATE_STATS = {
-  overallAccuracy: '88.4%',
-  bankersHitRate: '94.2%',
-  todayHits: '30 / 45',
-  streak: '7-Day Winning Run',
-  yesterdayResult: '15 of 17 Predictions Won (88.2%)'
+  overallAccuracy: 'Not verified',
+  bankersHitRate: 'Not verified',
+  todayHits: 'Not verified',
+  streak: 'No verified streak',
+  yesterdayResult: 'No verified result'
 };
 
 // Universal export for browser and Node.js environments
