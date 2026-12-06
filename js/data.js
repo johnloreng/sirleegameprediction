@@ -1535,6 +1535,14 @@ const LEAGUE_STANDINGS = {
   matches.forEach((match) => {
     match.isBanker = false;
     match.badgeText = '';
+    if (match.homeTeam) {
+      match.homeTeam.xG = null;
+      match.homeTeam.rank = null;
+    }
+    if (match.awayTeam) {
+      match.awayTeam.xG = null;
+      match.awayTeam.rank = null;
+    }
     match.prediction = {
       primary: 'Analysis pending',
       probability: 'Not available',
