@@ -14,7 +14,7 @@
 
 ## Confirmed risks
 1. js/api.js calls ESPN endpoints directly from the browser; football-data.org integration is not yet present.
-2. Optional provider/key settings are read from browser localStorage, which is not a secret store.
+2. Optional provider settings are read from browser localStorage. The legacy browser-stored API key has been removed and any existing sirlee_api_key value is cleared; provider credentials must be server-side secrets.
 3. Missing team ranks and xG values were filled using Math.random(); these are not provider statistics.
 4. The archive was seeded with hard-coded historical matches and described as verified, despite being browser-local and lacking a central audit trail.
 5. UI and referral copy contained unsupported win-rate/VIP accuracy claims (88.9%, 88.4%, 94.2%, 91.0%, 100%).
