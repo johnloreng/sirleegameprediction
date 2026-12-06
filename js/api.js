@@ -426,13 +426,13 @@ class FootballDataService {
       },
       prediction: prediction,
       stats: {
-        h2h: { homeWins: 4, draws: 2, awayWins: 3, lastResult: '2-1' },
-        homeAvgGoalsScored: 2.1,
-        homeAvgGoalsConceded: 0.9,
-        awayAvgGoalsScored: 1.2,
-        awayAvgGoalsConceded: 1.6,
-        referee: comp.officials?.[0]?.displayName || 'Official FIFA Referee',
-        venue: comp.venue?.fullName || 'Stadium Ground'
+        h2h: null,
+        homeAvgGoalsScored: null,
+        homeAvgGoalsConceded: null,
+        awayAvgGoalsScored: null,
+        awayAvgGoalsConceded: null,
+        referee: comp.officials?.[0]?.displayName || null,
+        venue: comp.venue?.fullName || null
       },
       liveTip: isLive ? {
         market: 'In-Play Live Tip: Over 2.5 Goals',
