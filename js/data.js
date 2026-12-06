@@ -1530,6 +1530,27 @@ const LEAGUE_STANDINGS = {
 };
 
 
+// Disable old hard-coded sample tips until they can be rebuilt from sourced data.
+[TODAY_MATCHES, TOMORROW_MATCHES, LIVE_MATCHES].forEach((matches) => {
+  matches.forEach((match) => {
+    match.isBanker = false;
+    match.badgeText = '';
+    match.prediction = {
+      primary: 'Analysis pending',
+      probability: 'Not available',
+      primaryType: null,
+      correctScore: 'Not available',
+      averageGoals: 'Not available',
+      averageGoalsOdds: null,
+      btts: 'Not available',
+      fullGameScore: 'Analysis pending',
+      confidenceRating: 0,
+      confidenceText: 'Model validation pending',
+      reasoning: 'Legacy sample prediction disabled pending verified source data and a validated model.'
+    };
+  });
+});
+
 // Legacy frontend seed data has no auditable prediction ledger.
 // Do not display these values as verified performance statistics.
 const WIN_RATE_STATS = {
