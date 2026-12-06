@@ -162,17 +162,9 @@ class FootballDataService {
         .filter(r => r.status === 'fulfilled')
         .flatMap(r => r.value);
 
-      // If no matches returned from API for today/tomorrow, check static fallback dataset
+      // No fabricated/static fallback: an empty provider response stays empty.
       const todayStr = this.getTodayDateStr();
       const tomorrowStr = this.getTomorrowDateStr();
-
-      if (allMatches.length === 0) {
-        if (dateStr === todayStr && typeof TODAY_MATCHES !== 'undefined' && TODAY_MATCHES.length > 0) {
-          allMatches = TODAY_MATCHES;
-        } else if (dateStr === tomorrowStr && typeof TOMORROW_MATCHES !== 'undefined' && TOMORROW_MATCHES.length > 0) {
-          allMatches = TOMORROW_MATCHES;
-        }
-      }
 
       // Determine the Banker of the Day (Match with highest prediction confidence & probability)
       if (allMatches.length > 0) {
@@ -206,11 +198,8 @@ class FootballDataService {
           return (a.time || '').localeCompare(b.time || '');
         });
 
-        // Automatically archive any finished matches into the persistent archive
-        const completed = allMatches.filter(m => m.isCompleted);
-        if (completed.length > 0 && typeof PredictionArchiveService !== 'undefined') {
-          PredictionArchiveService.recordCompletedMatches(completed);
-        }
+        // Historical results are not archived here. The future server ledger will
+        // only record predictions that were persisted before kickoff.
       }
 
       // Save to memory cache and localStorage
