@@ -1,0 +1,20 @@
+"""Create the initial migration baseline.
+
+Revision ID: 0001_initial_schema
+Revises:
+Create Date: 2026-12-06
+"""
+
+revision = "0001_initial_schema"
+down_revision = None
+branch_labels = None
+depends_on = None
+
+
+def upgrade() -> None:
+    # Domain tables will be introduced alongside their respective models.
+    pass
+
+
+def downgrade() -> None:
+    pass
