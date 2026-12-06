@@ -433,92 +433,20 @@ class FootballDataService {
     };
   }
 
-  // Generates mathematical AI prediction tip
-  generateAnalyticalPrediction(homeTeam, awayTeam, oddsDetail, overUnder, oddsObj, meta) {
-    const homeName = homeTeam.name;
-    const awayName = awayTeam.name;
-    const homeForm = homeTeam.form || ['W', 'D', 'W', 'W', 'L'];
-    const awayForm = awayTeam.form || ['L', 'W', 'D', 'L', 'W'];
-
-    // Compute recent form score (W=3, D=1, L=0)
-    const calcFormScore = (fArr) => (fArr || []).reduce((acc, r) => acc + (r === 'W' ? 3 : (r === 'D' ? 1 : 0)), 0);
-    const homeScore = calcFormScore(homeForm);
-    const awayScore = calcFormScore(awayForm);
-
-    const details = (oddsDetail || '').toUpperCase();
-    const homeShort = (homeTeam.shortName || '').toUpperCase();
-    const awayShort = (awayTeam.shortName || '').toUpperCase();
-
-    // Check moneyline odds if available
-    const moneyline = oddsObj?.moneyline || {};
-    const homeMl = parseInt(moneyline.home?.close?.odds) || 0;
-    const awayMl = parseInt(moneyline.away?.close?.odds) || 0;
-
-    let primary = 'Home Win (1)';
-    let primaryType = '1';
-    let probability = '84%';
-    let correctScore = '2 - 1';
-    let averageGoals = `Over ${overUnder || 2.5} Goals`;
-    let averageGoalsOdds = '1.75';
-    let btts = 'Yes (82%)';
-    let confidenceRating = 4;
-    let confidenceText = 'High (84%)';
-
-    const isAwayFavored = (details.includes('-') && (details.includes(awayShort) || awayName.toUpperCase().includes(details.split(' ')[0]))) || (awayMl < 0 && homeMl > 0);
-    const isHomeFavored = (details.includes('-') && (details.includes(homeShort) || homeName.toUpperCase().includes(details.split(' ')[0]))) || (homeMl < 0 && awayMl > 0);
-
-    if (isAwayFavored || (awayScore >= homeScore + 5)) {
-      primary = `Away Win (2)`;
-      primaryType = '2';
-      probability = '87%';
-      correctScore = '0 - 2';
-      averageGoals = 'Under 3.5 Goals';
-      btts = 'No (72%)';
-      confidenceRating = 5;
-      confidenceText = 'Banker (87%)';
-    } else if (isHomeFavored || (homeScore >= awayScore + 4)) {
-      primary = `Home Win (1)`;
-      primaryType = '1';
-      probability = '89%';
-      correctScore = '3 - 1';
-      averageGoals = 'Over 2.5 Goals';
-      btts = 'Yes (84%)';
-      confidenceRating = 5;
-      confidenceText = 'Banker (89%)';
-    } else if (homeScore >= awayScore) {
-      primary = `Home Win or Draw (1X)`;
-      primaryType = '1X';
-      probability = '85%';
-      correctScore = '2 - 1';
-      averageGoals = 'Over 2.5 Goals';
-      btts = 'Yes (82%)';
-      confidenceRating = 4;
-      confidenceText = 'High Value (85%)';
-    } else {
-      primary = `Draw or Away (X2)`;
-      primaryType = 'X2';
-      probability = '83%';
-      correctScore = '1 - 1';
-      averageGoals = 'Under 2.5 Goals';
-      btts = 'Yes (79%)';
-      confidenceRating = 4;
-      confidenceText = 'Value Pick (83%)';
-    }
-
-    const reasoning = `Tactical modeling favors ${primaryType === '1' || primaryType === '1X' ? homeName : awayName}. Form efficiency: ${homeName} (${homeScore}/15 pts) vs ${awayName} (${awayScore}/15 pts). ${details ? `Sportsbook odds line: ${oddsDetail}.` : ''} High probability of a ${correctScore} scoreline outcome.`;
-
+  // Disable the legacy heuristic until a validated model can produce calibrated probabilities.
+  generateAnalyticalPrediction(homeTeam, awayTeam) {
     return {
-      primary,
-      probability,
-      primaryType,
-      correctScore,
-      averageGoals,
-      averageGoalsOdds,
-      btts,
-      fullGameScore: `${homeName} ${correctScore} ${awayName}`,
-      confidenceRating,
-      confidenceText,
-      reasoning
+      primary: 'Analysis pending',
+      probability: 'Not available',
+      primaryType: null,
+      correctScore: 'Not available',
+      averageGoals: 'Not available',
+      averageGoalsOdds: null,
+      btts: 'Not available',
+      fullGameScore: 'Analysis pending',
+      confidenceRating: 0,
+      confidenceText: 'Model validation pending',
+      reasoning: 'Predictions are temporarily unavailable while the verified data pipeline and statistical model are being built.'
     };
   }
 
@@ -659,95 +587,14 @@ class PredictionArchiveService {
     // Do not seed fabricated historical results. Server-verified records will populate this archive.
     return [];
   }
-  static getArchivedMatches(filters = {}) {
-    let list = [];
-    if (typeof localStorage !== 'undefined') {
-      try {
-        const stored = localStorage.getItem(PredictionArchiveService.STORAGE_KEY);
-        if (stored) {
-          // Discard historical demo seed records that may remain in an older browser cache.
-          list = (JSON.parse(stored) || []).filter(
-            match => !String(match.id || '').startsWith('arch_')
-          );
-          localStorage.setItem(PredictionArchiveService.STORAGE_KEY, JSON.stringify(list));
-        }
-      } catch (e) {
-        console.warn('Archive localStorage parse error:', e);
-      }
-    }
-
-    // Seed if empty
-    if (!list || list.length < 5) {
-      const seed = PredictionArchiveService.getInitialSeed();
-      list = [...seed, ...(list || [])];
-      // Save back
-      if (typeof localStorage !== 'undefined') {
-        try {
-          localStorage.setItem(PredictionArchiveService.STORAGE_KEY, JSON.stringify(list));
-        } catch (e) {}
-      }
-    }
-
-    // Apply Filters
-    const { outcome = 'all', league = 'all', date = 'all', search = '' } = filters;
-
-    return list.filter(m => {
-      // Outcome Filter
-      if (outcome === 'won' && m.resultStatus !== 'WON') return false;
-      if (outcome === 'lost' && m.resultStatus !== 'LOST') return false;
-      if (outcome === 'banker' && !m.isBanker) return false;
-      if (outcome === 'exact' && (!m.evaluation || !m.evaluation.isExactScore)) return false;
-
-      // League Filter
-      if (league !== 'all' && m.leagueId !== league) return false;
-
-      // Date Filter
-      if (date !== 'all' && m.matchDateStr !== date) return false;
-
-      // Search Query
-      if (search) {
-        const q = search.toLowerCase();
-        const text = `${m.homeTeam.name} ${m.awayTeam.name} ${m.leagueName} ${m.prediction.primary} ${m.prediction.correctScore} ${m.homeScore}-${m.awayScore}`.toLowerCase();
-        if (!text.includes(q)) return false;
-      }
-
-      return true;
-    });
+  // Hide all browser-local records until the backend prediction ledger is authoritative.
+  static getArchivedMatches(_filters = {}) {
+    return [];
   }
 
-  // Record newly completed matches from API into persistent archive
-  static recordCompletedMatches(completedMatches) {
-    if (!completedMatches || completedMatches.length === 0) return;
-    let existing = [];
-    if (typeof localStorage !== 'undefined') {
-      try {
-        const stored = localStorage.getItem(PredictionArchiveService.STORAGE_KEY);
-        if (stored) existing = JSON.parse(stored) || [];
-      } catch (e) {}
-    }
-
-    if (existing.length === 0) {
-      existing = PredictionArchiveService.getInitialSeed();
-    }
-
-    const seenIds = new Set(existing.map(m => m.id));
-    let added = 0;
-
-    completedMatches.forEach(m => {
-      if (m.isCompleted && m.evaluation && !seenIds.has(m.id)) {
-        seenIds.add(m.id);
-        existing.unshift(m);
-        added++;
-      }
-    });
-
-    if (added > 0 && typeof localStorage !== 'undefined') {
-      try {
-        localStorage.setItem(PredictionArchiveService.STORAGE_KEY, JSON.stringify(existing));
-      } catch (e) {}
-    }
-
-    return existing;
+  // Completed scores must not be mistaken for predictions made before kickoff.
+  static recordCompletedMatches(_completedMatches) {
+    return;
   }
 
   // Calculate high-level KPI performance statistics for client proof
@@ -800,8 +647,8 @@ class PredictionArchiveService {
 
     return `⚽ SIRLEE GAME PREDICTION - LOCAL SAMPLE ARCHIVE (UNVERIFIED)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-🏆 LOCAL SAMPLE WIN RATE (UNVERIFIED): ${stats.winRate} (${stats.won} Won / ${stats.total} Total Matches)
-👑 VIP SAMPLE RATE (UNVERIFIED): ${stats.bankerWinRate} (${stats.bankerWon} / ${stats.bankerTotal} Hits)
+🏆 PERFORMANCE: NOT MEASURED (legacy browser archive hidden)
+👑 VIP BANKER PERFORMANCE: NOT MEASURED
 🎯 EXACT CORRECT SCORES HIT: ${stats.exactHits} Exact Outcomes
 
 🔥 LOCAL SAMPLE RECORDS MARKED WON:
