@@ -676,7 +676,11 @@ class PredictionArchiveService {
       try {
         const stored = localStorage.getItem(PredictionArchiveService.STORAGE_KEY);
         if (stored) {
-          list = JSON.parse(stored) || [];
+          // Discard historical demo seed records that may remain in an older browser cache.
+          list = (JSON.parse(stored) || []).filter(
+            match => !String(match.id || '').startsWith('arch_')
+          );
+          localStorage.setItem(PredictionArchiveService.STORAGE_KEY, JSON.stringify(list));
         }
       } catch (e) {
         console.warn('Archive localStorage parse error:', e);
