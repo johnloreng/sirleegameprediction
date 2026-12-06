@@ -664,7 +664,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="col-span-1 md:col-span-2 text-center py-3">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold shadow-sm">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          <span>Pulling live fixtures and calculating AI predictions via ESPN Soccer API...</span>
+          <span>Loading fixture data from the current provider...</span>
         </div>
       </div>
       ${[1, 2, 3, 4].map(() => `
@@ -1065,7 +1065,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <!-- Main Prediction Tip Box -->
           <div class="p-3 rounded-xl bg-gradient-to-r from-emerald-950/40 via-slate-900/60 to-slate-900/40 border border-emerald-500/30 flex items-center justify-between">
             <div>
-              <span class="text-[10px] uppercase font-bold tracking-wider text-emerald-400">Pre-Match Tip</span>
+              <span class="text-[10px] uppercase font-bold tracking-wider text-emerald-400">Provisional legacy estimate</span>
               <div class="text-base font-extrabold text-white flex items-center gap-2 mt-0.5">
                 <span>${m.prediction.primary}</span>
                 <span class="text-xs font-mono font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${m.prediction.probability} Win Prob</span>
