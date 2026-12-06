@@ -1567,13 +1567,13 @@ document.addEventListener('DOMContentLoaded', () => {
             <img src="${match.homeTeam.logo}" alt="${match.homeTeam.name}" class="w-12 h-12 object-contain">
             <div>
               <h4 class="font-bold text-white text-sm">${match.homeTeam.name}</h4>
-              <span class="text-xs text-slate-400">xG: ${match.homeTeam.xG ?? 'Not available'} • Rank #${match.homeTeam.rank}</span>
+              <span class="text-xs text-slate-400">xG: ${match.homeTeam.xG ?? 'Not available'} • Rank ${match.homeTeam.rank ?? "unavailable"}</span>
             </div>
           </div>
           <div class="flex items-center gap-3 justify-end text-right">
             <div>
               <h4 class="font-bold text-white text-sm">${match.awayTeam.name}</h4>
-              <span class="text-xs text-slate-400">xG: ${match.awayTeam.xG ?? 'Not available'} • Rank #${match.awayTeam.rank}</span>
+              <span class="text-xs text-slate-400">xG: ${match.awayTeam.xG ?? 'Not available'} • Rank ${match.awayTeam.rank ?? "unavailable"}</span>
             </div>
             <img src="${match.awayTeam.logo}" alt="${match.awayTeam.name}" class="w-12 h-12 object-contain">
           </div>
