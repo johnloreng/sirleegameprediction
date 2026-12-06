@@ -1,154 +1,86 @@
 # sirleegameprediction ⚽📊
 
-> **24/7 AI-Driven Football Betting Predictions, Live Scores & Statistics PWA**  
-> Strictly an analytical research portal — no gambling or financial wagering.
+> Football data, match analysis and prediction research — presented in the SirLee dark-mode PWA.
 
----
+**Brand identity:** obsidian background `#07090E`, neon emerald `#00FF87`, and gold `#F59E0B`. The existing mobile-first PWA, icons, navigation and visual style are being preserved as the platform is upgraded.
 
-## 🌟 Overview & Key Deliverables
+> **Data integrity notice:** The current browser application contains legacy sample fixtures and prediction records. They are not an independently verified historical dataset. Unsupported prediction probabilities and accuracy claims have been disabled while the verified data pipeline and statistical model are developed. Do not rely on legacy records as proof of performance.
 
-**sirleegameprediction** is a high-converting, mobile-first Progressive Web App (PWA) designed for football enthusiasts, analysts, and bettors seeking high-accuracy data. It delivers chronological match previews, live in-play predictions, head-to-head (H2H) statistics, and high-probability correct score forecasts.
+## Project status
 
-### 📱 PWA Features:
-- **Installable on iOS & Android**: Configured with `manifest.json` and `sw.js` for "Add to Home Screen" support.
-- **Offline Mode**: Pre-cached shell and data fallback so users can view predictions without an active network connection.
-- **Mobile-First UX**: Responsive match cards, smooth league filtering carousel, live score ticker, and native-feeling bottom navigation.
-- **Dark Mode Design System**: Deep obsidian slate (`#07090E`), vibrant neon emerald accents (`#00FF87`), and gold badges (`#F59E0B`).
+- [x] Existing JavaScript PWA retained as the frontend.
+- [x] Phase 0: disclose unverified legacy data; remove random fallback xG/rank values; disable heuristic prediction percentages; stop presenting local archive figures as verified; exclude API responses from service-worker caching.
+- [x] Phase 1 foundation: FastAPI app, versioned health/readiness routes, PostgreSQL SQLAlchemy setup, Alembic scaffolding, isolated tests, environment template and GitHub Actions CI.
+- [ ] Phase 2: football-data.org API v4 integration and competition/fixture synchronisation.
+- [ ] Phase 3: account registration, authentication, roles and security hardening.
+- [ ] Phase 4: validated statistical prediction model and backtesting.
+- [ ] Phase 5: immutable prediction ledger and independently reproducible results.
+- [ ] Phase 6: VIP plans, subscriptions and payment gateway.
+- [ ] Phase 7: production deployment, monitoring, backups and launch review.
 
----
+See [the full implementation plan](docs/IMPLEMENTATION_PLAN.md) and [Phase 0–1 checklist](docs/phase-0-1-checklist.md).
 
-## 📂 File Architecture
+## Frontend: run locally
 
-```text
-sirleegamepredict/
-├── index.html             # Main responsive HTML5 PWA layout with Tailwind CSS & Schema JSON-LD
-├── manifest.json          # Web App Manifest (PWA metadata, icons, shortcuts, standalone)
-├── sw.js                  # Service Worker (offline caching, stale-while-revalidate)
-├── robots.txt             # Search engine crawler permissions
-├── sitemap.xml            # XML sitemap with all core sections (#today, #tomorrow, #live, etc.)
-├── css/
-│   └── custom.css         # Custom animations, glassmorphism, radar pulse, typography
-├── js/
-│   ├── app.js             # Main controller: tab routing, search, filtering, modals, PWA install prompt
-│   ├── data.js            # Comprehensive football match predictions, H2H, xG, and live in-play data
-│   └── api.js             # API connector (API-Football, Sportmonks) & Formspree / djsirlee@gmail.com handler
-└── icons/
-    ├── icon-192.png       # 192x192 PWA app icon
-    ├── icon-512.png       # 512x512 high-resolution PWA app icon
-    ├── apple-touch-icon.png # 180x180 iOS touch icon
-    ├── favicon-32x32.png  # Browser tab favicon
-    └── og-image.jpg       # OpenGraph social share card
-```
-
----
-
-## 🚀 How to Run Locally
-
-You can run `sirleegameprediction` instantly using any static server:
+The existing PWA remains at the repository root. From the repository root, run:
 
 ```bash
-# Option 1: Using npx serve (recommended)
-npx -y serve . -l 3000
-
-# Option 2: Using Python built-in server
 python3 -m http.server 3000
-
-# Option 3: Using Node / Vite / Live Server in VS Code
 ```
 
-Then open your browser at: `http://localhost:3000`
+Open http://localhost:3000.
 
----
+## Backend: FastAPI
 
-## 🔌 Next Steps to Get Your Site Live
+Backend code and setup instructions are in [backend/README.md](backend/README.md).
 
-### 1. Real-Time Football Prediction API (Open Soccer API & Analytical AI)
-The platform features an automated, date-based prediction engine that pulls live fixtures and sportsbook odds directly from the ESPN Open Soccer API without requiring any paid API keys or subscription signups.
+Quick start (from the repository root):
 
-#### Key Capabilities:
-- **Each & Every Day Match Pulling**: Users can navigate between **Yesterday**, **Today**, **Tomorrow**, and any subsequent day of the season using the interactive Day Selector Carousel or the native Calendar Date Picker (`<input type="date">`).
-- **Query Any Date**: Automatically queries `https://site.api.espn.com/apis/site/v2/sports/soccer/{leagueCode}/scoreboard?dates={YYYYMMDD}` across 13 major world leagues (Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Champions League, Europa League, Championship, Liga Portugal, Süper Lig, Eredivisie, Saudi Pro League, and Scottish Premiership).
-- **Mathematical AI Prediction Engine**:
-  - Automatically computes 1X2 Primary Tips with calculated win probability percentages.
-  - Generates high-accuracy Correct Score forecasts (e.g. `2 - 1`, `3 - 1`, `0 - 2`).
-  - Calculates Total Goals Over/Under 2.5 and Both Teams To Score (BTTS: Yes/No).
-  - Dynamically crowns the **👑 BANKER OF THE DAY** for each specific date based on odds differentials, expected goals (xG), and recent 5-game form point momentum.
-  - Automatically verifies completed match outcomes (`FT`), marking successful forecasts with a gleaming `✅ PREDICTION WON` hit badge.
-- **Instant Caching & Offline PWA**:
-  - Responses are cached in memory and `localStorage` with a 5-minute TTL.
-  - Seamless background pre-fetching ensures switching between days is instantaneous (0ms).
-  - Force-refresh button (`Sync Real-Time 🔄`) available to fetch real-time updates and live in-play scores anytime.
-
----
-
-### 2. Setting Up the Email Contact Form (`djsirlee@gmail.com`)
-Frontend HTML forms cannot send emails directly without a delivery relay. We have integrated **Formspree** and a direct **mailto** fallback to ensure 100% of VIP inquiries reach **`djsirlee@gmail.com`**.
-
-#### Free Formspree Setup (2 Minutes):
-1. Go to **[formspree.io](https://formspree.io/)** and sign up for a free account.
-2. Create a new form and set the recipient email to: **`djsirlee@gmail.com`**.
-3. Copy your Form ID (e.g. `https://formspree.io/f/xyzabckl`).
-4. Paste it into [`js/api.js`](file:///Users/mac/Desktop/PROJECT/WEBSITES/sirleegamepredict/js/api.js) at `formspreeEndpoint`.
-5. Whenever a visitor submits their name, phone number, and plan, Formspree delivers it directly to your Gmail inbox!
-6. In addition, the app generates a pre-formatted `mailto:djsirlee@gmail.com` link and an instant WhatsApp direct button (`+447911123456`) so clients can contact SirLee immediately.
-
----
-
-### 3. Deploying as an Installable PWA with Free HTTPS SSL
-
-To allow iOS Safari and Android Chrome to show the **"Install App"** / **"Add to Home Screen"** prompt, the site must be served over **HTTPS**.
-
-#### Deploy to Vercel (Fastest):
 ```bash
-npx vercel deploy --prod
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+cp .env.example .env
+# Set DATABASE_URL to your local PostgreSQL database in backend/.env
+alembic upgrade head
+uvicorn app.main:app --reload --port 8000
 ```
 
-#### Deploy to Netlify:
-1. Drag and drop the `sirleegamepredict` folder into [app.netlify.com/drop](https://app.netlify.com/drop).
-2. Netlify provisions a free SSL certificate automatically (`https://sirleegameprediction.netlify.app`).
+Health endpoints:
 
-#### Deploy to Cloudflare Pages or GitHub Pages:
-1. Push this folder to a GitHub repository.
-2. In GitHub repository settings -> **Pages** -> Source: `main` branch `/ (root)`.
-3. Enable "Enforce HTTPS".
+- `GET /api/v1/health` — process liveness.
+- `GET /api/v1/ready` — database readiness.
 
----
+Interactive API docs are available at `/docs` in development only.
 
-### 4. Full Game Result Analysis, Archiving & Client Referral Proof Ledger 📚
+Run backend checks from the `backend/` directory:
 
-To establish 100% transparent proof of accuracy for prospective clients and VIP referrals, the platform features a complete **Results Analysis & Archiving Engine**:
+```bash
+ruff check .
+ruff format --check .
+pytest -q
+```
 
-#### What It Does:
-- **Automatic Match Result Evaluation**:
-  When games conclude (`FT`), the system parses official scores from ESPN and evaluates every prediction dimension:
-  - **1X2 Primary Tip** (e.g., Home Win, Draw, Away Win, Double Chance 1X / X2)
-  - **Exact Correct Score** (e.g., `2 - 0`, `2 - 1`, `0 - 2`)
-  - **Total Goals Over/Under** (Over 2.5 vs Under 2.5)
-  - **Both Teams To Score** (BTTS Yes vs No)
-- **Visual Comparative Matrix**:
-  Each archived match card displays an easy-to-read comparative breakdown showing both what was predicted and what actually occurred, highlighted with `✓ WON` (Emerald) or `✕ MISSED` (Red) indicators, plus an analytical post-match tactical audit note.
-- **Dedicated Archive Navigation Tab (`#archive`)**:
-  - Direct access from the top navbar and mobile bottom navigation.
-  - KPI Performance Dashboard: Verified Strike Rate %, VIP Banker Strike Rate %, Total Games Archived, and Exact Scores Hit.
-  - Granular Filter Tabs: View **All Matches**, **✅ Won**, **❌ Missed**, **👑 Bankers Only**, or **🎯 Exact Scores Only**.
-  - Quick Search: Search by team name or league.
-- **Client Referral Proof Slips**:
-  - **1-Click Copy Referral Slip**: Generates an emoji-formatted, timestamped performance slip ready to paste directly into Telegram, SMS, or social media.
-  - **Direct WhatsApp Share**: Pre-fills the referral slip into a WhatsApp chat with one click.
-  - **Email Referral Slip**: Launches the user's mail client with the performance summary addressed to prospective clients.
-- **Persistent LocalStorage Archive**:
-  - Automatically captures and saves real completed fixtures as visitors browse historical dates, continually expanding the proof ledger over time while seeded with initial high-profile verification games.
+The test suite uses an isolated in-memory SQLite database; no live football provider or payment account is required for unit tests.
 
----
+## Security baseline
 
-## 🎯 SEO Strategy & High-Traffic Keywords
+- Keep API tokens, database credentials and signing secrets in backend environment variables or the hosting provider's secret manager.
+- Never place private credentials in browser JavaScript or commit real `.env` files.
+- The API allows only explicitly configured frontend origins.
+- Service-worker caching excludes `/api/` and only caches eligible static external assets.
+- Production authentication, authorisation, rate limiting, payment verification and audit logging are later implementation phases; this foundation is not yet production-ready.
 
-Built-in SEO enhancements include:
-- **Target Keywords**: `free football predictions`, `EPL betting tips`, `today match correct score`, `live football predictions`, `sirleegameprediction`, `Champions league tips`, `football prediction archive`, `verified betting proof`.
-- **JSON-LD Schema Markup**:
-  - `SportsEvent` schema with prediction forecasts for rich Google search snippets.
-  - `SportsOrganization` & `WebSite` schema with search action.
-  - `FAQPage` schema to rank on Google "People Also Ask" questions.
-- **OpenGraph & Twitter Card**: Pre-configured with social preview graphics.
-- **Clean Hash URLs**: `#today`, `#tomorrow`, `#live`, `#archive`, `#stats`, `#premium`.
+## Football data provider
+
+The selected primary provider is [football-data.org](https://www.football-data.org/), using API v4 from the backend. Competition coverage depends on the provider plan and must be confirmed before any league or tournament is advertised as supported. No API token is currently required in the frontend, and no provider integration is claimed as complete in this phase.
+
+## Product principles
+
+- No guaranteed wins or fabricated accuracy.
+- No random or invented xG, standings, odds or results.
+- Preserve prediction snapshots and evaluate performance only from auditable, settled records.
+- VIP selections are analysis, not guarantees; the platform does not accept or place bets.
+- Deliver in small, reviewable increments with automated tests.
 
