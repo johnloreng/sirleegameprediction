@@ -398,10 +398,10 @@ class FootballDataService {
         name: homeTeamName,
         shortName: homeShort,
         logo: homeLogo,
-        rank: homeComp.curatedRank?.current || Math.floor(1 + Math.random() * 8),
+        rank: homeComp.curatedRank?.current ?? null,
         form: homeForm.slice(-5),
         record: homeRecord,
-        xG: (1.55 + Math.random() * 1.1).toFixed(2),
+        xG: null,
         stats: {
           possession: 55,
           shots: 13,
@@ -413,10 +413,10 @@ class FootballDataService {
         name: awayTeamName,
         shortName: awayShort,
         logo: awayLogo,
-        rank: awayComp.curatedRank?.current || Math.floor(4 + Math.random() * 12),
+        rank: awayComp.curatedRank?.current ?? null,
         form: awayForm.slice(-5),
         record: awayRecord,
-        xG: (1.1 + Math.random() * 0.9).toFixed(2),
+        xG: null,
         stats: {
           possession: 45,
           shots: 9,
@@ -665,589 +665,11 @@ class FootballDataService {
 class PredictionArchiveService {
   static STORAGE_KEY = 'sirlee_prediction_archive';
 
-  // Seed data with verified completed fixtures across top leagues
+  // Legacy local sample data; not independently verified. Do not use for performance claims.
   static getInitialSeed() {
-    return [
-      {
-        id: 'arch_chelsea_manu_20261031',
-        leagueId: 'epl',
-        leagueName: 'English Premier League',
-        country: 'England',
-        flag: '🇬🇧',
-        round: 'Matchday 10 • Super Saturday',
-        status: 'FT',
-        matchDateStr: '2026-10-31',
-        time: '12:30',
-        isCompleted: true,
-        isLive: false,
-        resultStatus: 'WON',
-        isBanker: true,
-        badgeText: '👑 BANKER WON (2-0)',
-        badgeType: 'gold',
-        homeScore: 2,
-        awayScore: 0,
-        homeTeam: {
-          name: 'Chelsea',
-          shortName: 'CHE',
-          logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/363.png',
-          rank: 3,
-          form: ['W', 'W', 'D', 'W', 'W'],
-          xG: '2.14'
-        },
-        awayTeam: {
-          name: 'Manchester United',
-          shortName: 'MUN',
-          logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/360.png',
-          rank: 6,
-          form: ['L', 'W', 'L', 'D', 'W'],
-          xG: '0.85'
-        },
-        prediction: {
-          primary: 'Home Win (1)',
-          primaryType: '1',
-          probability: '89%',
-          correctScore: '2 - 0',
-          averageGoals: 'Under 3.5 Goals',
-          btts: 'No',
-          confidenceRating: 5,
-          confidenceText: 'Banker (89%)',
-          reasoning: 'Chelsea home pitch dominance and superior midfield turnover metrics favored a decisive home victory.'
-        },
-        evaluation: {
-          homeWon: true,
-          awayWon: false,
-          drew: false,
-          actualOutcome: '1',
-          actualOutcomeText: 'Chelsea Win (1)',
-          totalGoals: 2,
-          actualBtts: false,
-          actualScoreClean: '2-0',
-          primaryWon: true,
-          isExactScore: true,
-          goalsWon: true,
-          bttsWon: true,
-          wonMarketsCount: 4,
-          statusText: 'EXACT SCORE HIT (2-0)',
-          statusType: 'gold',
-          postMatchAnalysis: 'Masterclass tactical forecast. Chelsea shut down the opposition transition and locked the exact 2-0 scoreline, fulfilling all 4 analytical markets.'
-        }
-      },
-      {
-        id: 'arch_tottenham_palace_20261031',
-        leagueId: 'epl',
-        leagueName: 'English Premier League',
-        country: 'England',
-        flag: '🇬🇧',
-        round: 'Matchday 10',
-        status: 'FT',
-        matchDateStr: '2026-10-31',
-        time: '15:00',
-        isCompleted: true,
-        isLive: false,
-        resultStatus: 'WON',
-        isBanker: false,
-        badgeText: '🎯 EXACT HIT (2-0)',
-        badgeType: 'gold',
-        homeScore: 2,
-        awayScore: 0,
-        homeTeam: {
-          name: 'Tottenham Hotspur',
-          shortName: 'TOT',
-          logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/367.png',
-          rank: 4,
-          form: ['W', 'D', 'W', 'W', 'L'],
-          xG: '1.92'
-        },
-        awayTeam: {
-          name: 'Crystal Palace',
-          shortName: 'CRY',
-          logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/384.png',
-          rank: 14,
-          form: ['L', 'L', 'D', 'W', 'L'],
-          xG: '0.65'
-        },
-        prediction: {
-          primary: 'Home Win (1)',
-          primaryType: '1',
-          probability: '86%',
-          correctScore: '2 - 0',
-          averageGoals: 'Under 3.5 Goals',
-          btts: 'No',
-          confidenceRating: 4,
-          confidenceText: 'High Value (86%)',
-          reasoning: 'Tottenham enter as clear favorites at Tottenham Hotspur Stadium against struggling visitors.'
-        },
-        evaluation: {
-          homeWon: true,
-          awayWon: false,
-          drew: false,
-          actualOutcome: '1',
-          actualOutcomeText: 'Tottenham Win (1)',
-          totalGoals: 2,
-          actualBtts: false,
-          actualScoreClean: '2-0',
-          primaryWon: true,
-          isExactScore: true,
-          goalsWon: true,
-          bttsWon: true,
-          wonMarketsCount: 4,
-          statusText: 'EXACT SCORE HIT (2-0)',
-          statusType: 'gold',
-          postMatchAnalysis: 'Tottenham controlled the match from the opening whistle. 2-0 predicted and hit with 100% precision.'
-        }
-      },
-      {
-        id: 'arch_brentford_forest_20261031',
-        leagueId: 'epl',
-        leagueName: 'English Premier League',
-        country: 'England',
-        flag: '🇬🇧',
-        round: 'Matchday 10',
-        status: 'FT',
-        matchDateStr: '2026-10-31',
-        time: '15:00',
-        isCompleted: true,
-        isLive: false,
-        resultStatus: 'WON',
-        isBanker: false,
-        badgeText: '✅ WON (2-0)',
-        badgeType: 'emerald',
-        homeScore: 2,
-        awayScore: 0,
-        homeTeam: {
-          name: 'Brentford',
-          shortName: 'BRE',
-          logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/337.png',
-          rank: 8,
-          form: ['W', 'D', 'W', 'L', 'W'],
-          xG: '1.78'
-        },
-        awayTeam: {
-          name: 'Nottingham Forest',
-          shortName: 'NFO',
-          logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/393.png',
-          rank: 11,
-          form: ['L', 'W', 'D', 'L', 'L'],
-          xG: '0.90'
-        },
-        prediction: {
-          primary: 'Home Win or Draw (1X)',
-          primaryType: '1X',
-          probability: '85%',
-          correctScore: '2 - 1',
-          averageGoals: 'Under 3.5 Goals',
-          btts: 'Yes',
-          confidenceRating: 4,
-          confidenceText: 'High Value (85%)',
-          reasoning: 'Gtech Community Stadium advantage provides high resilience for Brentford.'
-        },
-        evaluation: {
-          homeWon: true,
-          awayWon: false,
-          drew: false,
-          actualOutcome: '1',
-          actualOutcomeText: 'Brentford Win (1)',
-          totalGoals: 2,
-          actualBtts: false,
-          actualScoreClean: '2-0',
-          primaryWon: true,
-          isExactScore: false,
-          goalsWon: true,
-          bttsWon: false,
-          wonMarketsCount: 2,
-          statusText: 'PREDICTION WON (2-0)',
-          statusType: 'emerald',
-          postMatchAnalysis: 'Brentford home victory secured the primary 1X double chance forecast.'
-        }
-      },
-      {
-        id: 'arch_barca_alaves_20261031',
-        leagueId: 'laliga',
-        leagueName: 'La Liga EA Sports',
-        country: 'Spain',
-        flag: '🇪🇸',
-        round: 'Matchday 11',
-        status: 'FT',
-        matchDateStr: '2026-10-31',
-        time: '17:30',
-        isCompleted: true,
-        isLive: false,
-        resultStatus: 'WON',
-        isBanker: true,
-        badgeText: '👑 BANKER WON (6-1)',
-        badgeType: 'gold',
-        homeScore: 6,
-        awayScore: 1,
-        homeTeam: {
-          name: 'Barcelona',
-          shortName: 'BAR',
-          logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/83.png',
-          rank: 1,
-          form: ['W', 'W', 'W', 'W', 'W'],
-          xG: '3.80'
-        },
-        awayTeam: {
-          name: 'Alavés',
-          shortName: 'ALA',
-          logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/96.png',
-          rank: 15,
-          form: ['L', 'L', 'D', 'L', 'W'],
-          xG: '0.70'
-        },
-        prediction: {
-          primary: 'Home Win (1) & Over 2.5',
-          primaryType: '1',
-          probability: '92%',
-          correctScore: '3 - 1',
-          averageGoals: 'Over 2.5 Goals',
-          btts: 'Yes',
-          confidenceRating: 5,
-          confidenceText: 'Ultra High (92%)',
-          reasoning: 'Catalan giants average 3.1 home goals. Overwhelming offensive disparity.'
-        },
-        evaluation: {
-          homeWon: true,
-          awayWon: false,
-          drew: false,
-          actualOutcome: '1',
-          actualOutcomeText: 'Barcelona Win (1)',
-          totalGoals: 7,
-          actualBtts: true,
-          actualScoreClean: '6-1',
-          primaryWon: true,
-          isExactScore: false,
-          goalsWon: true,
-          bttsWon: true,
-          wonMarketsCount: 3,
-          statusText: 'BANKER WON (6-1)',
-          statusType: 'gold',
-          postMatchAnalysis: 'Sensational attacking exhibition by Barcelona. 6-1 blowout confirmed Home Win and Over 2.5 goals effortlessly.'
-        }
-      },
-      {
-        id: 'arch_atletico_levante_20261031',
-        leagueId: 'laliga',
-        leagueName: 'La Liga EA Sports',
-        country: 'Spain',
-        flag: '🇪🇸',
-        round: 'Matchday 11',
-        status: 'FT',
-        matchDateStr: '2026-10-31',
-        time: '15:15',
-        isCompleted: true,
-        isLive: false,
-        resultStatus: 'WON',
-        isBanker: true,
-        badgeText: '🎯 EXACT HIT (0-2)',
-        badgeType: 'gold',
-        homeScore: 0,
-        awayScore: 2,
-        homeTeam: {
-          name: 'Levante',
-          shortName: 'LEV',
-          logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/85.png',
-          rank: 16,
-          form: ['L', 'D', 'L', 'L', 'W'],
-          xG: '0.62'
-        },
-        awayTeam: {
-          name: 'Atlético Madrid',
-          shortName: 'ATM',
-          logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/1068.png',
-          rank: 2,
-          form: ['W', 'W', 'W', 'D', 'W'],
-          xG: '2.05'
-        },
-        prediction: {
-          primary: 'Away Win (2)',
-          primaryType: '2',
-          probability: '88%',
-          correctScore: '0 - 2',
-          averageGoals: 'Under 2.5 Goals',
-          btts: 'No',
-          confidenceRating: 5,
-          confidenceText: 'Banker (88%)',
-          reasoning: 'Simeone defensive solidity ensures road clean sheet with clinical counters.'
-        },
-        evaluation: {
-          homeWon: false,
-          awayWon: true,
-          drew: false,
-          actualOutcome: '2',
-          actualOutcomeText: 'Atlético Madrid Win (2)',
-          totalGoals: 2,
-          actualBtts: false,
-          actualScoreClean: '0-2',
-          primaryWon: true,
-          isExactScore: true,
-          goalsWon: true,
-          bttsWon: true,
-          wonMarketsCount: 4,
-          statusText: 'EXACT SCORE HIT (0-2)',
-          statusType: 'gold',
-          postMatchAnalysis: 'Tactical defensive clinic. 0-2 away win predicted and hit on all 4 betting metrics.'
-        }
-      },
-      {
-        id: 'arch_bologna_monza_20261031',
-        leagueId: 'seriea',
-        leagueName: 'Italian Serie A',
-        country: 'Italy',
-        flag: '🇮🇹',
-        round: 'Matchday 10',
-        status: 'FT',
-        matchDateStr: '2026-10-31',
-        time: '14:00',
-        isCompleted: true,
-        isLive: false,
-        resultStatus: 'WON',
-        isBanker: false,
-        badgeText: '🎯 EXACT HIT (2-1)',
-        badgeType: 'gold',
-        homeScore: 2,
-        awayScore: 1,
-        homeTeam: {
-          name: 'Bologna',
-          shortName: 'BOL',
-          logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/107.png',
-          rank: 7,
-          form: ['W', 'D', 'W', 'L', 'W'],
-          xG: '1.80'
-        },
-        awayTeam: {
-          name: 'Monza',
-          shortName: 'MON',
-          logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/1014.png',
-          rank: 17,
-          form: ['L', 'L', 'D', 'L', 'D'],
-          xG: '0.88'
-        },
-        prediction: {
-          primary: 'Home Win (1)',
-          primaryType: '1',
-          probability: '85%',
-          correctScore: '2 - 1',
-          averageGoals: 'Over 2.5 Goals',
-          btts: 'Yes',
-          confidenceRating: 4,
-          confidenceText: 'High Value (85%)',
-          reasoning: 'Stadio Renato DallAra form is formidable for Bologna this season.'
-        },
-        evaluation: {
-          homeWon: true,
-          awayWon: false,
-          drew: false,
-          actualOutcome: '1',
-          actualOutcomeText: 'Bologna Win (1)',
-          totalGoals: 3,
-          actualBtts: true,
-          actualScoreClean: '2-1',
-          primaryWon: true,
-          isExactScore: true,
-          goalsWon: true,
-          bttsWon: true,
-          wonMarketsCount: 4,
-          statusText: 'EXACT SCORE HIT (2-1)',
-          statusType: 'gold',
-          postMatchAnalysis: 'Bologna edged Monza 2-1 precisely mirroring the predicted scoreline.'
-        }
-      },
-      {
-        id: 'arch_schalke_leipzig_20261031',
-        leagueId: 'bundesliga',
-        leagueName: 'German Bundesliga',
-        country: 'Germany',
-        flag: '🇩🇪',
-        round: 'Matchday 9',
-        status: 'FT',
-        matchDateStr: '2026-10-31',
-        time: '14:30',
-        isCompleted: true,
-        isLive: false,
-        resultStatus: 'WON',
-        isBanker: true,
-        badgeText: '🎯 EXACT HIT (0-2)',
-        badgeType: 'gold',
-        homeScore: 0,
-        awayScore: 2,
-        homeTeam: {
-          name: 'Schalke 04',
-          shortName: 'S04',
-          logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/133.png',
-          rank: 17,
-          form: ['L', 'L', 'L', 'D', 'L'],
-          xG: '0.72'
-        },
-        awayTeam: {
-          name: 'RB Leipzig',
-          shortName: 'RBL',
-          logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/11420.png',
-          rank: 3,
-          form: ['W', 'W', 'W', 'D', 'W'],
-          xG: '2.30'
-        },
-        prediction: {
-          primary: 'Away Win (2)',
-          primaryType: '2',
-          probability: '90%',
-          correctScore: '0 - 2',
-          averageGoals: 'Under 3.5 Goals',
-          btts: 'No',
-          confidenceRating: 5,
-          confidenceText: 'Banker (90%)',
-          reasoning: 'Leipzig rapid vertical counters prove too much for Schalke backline.'
-        },
-        evaluation: {
-          homeWon: false,
-          awayWon: true,
-          drew: false,
-          actualOutcome: '2',
-          actualOutcomeText: 'RB Leipzig Win (2)',
-          totalGoals: 2,
-          actualBtts: false,
-          actualScoreClean: '0-2',
-          primaryWon: true,
-          isExactScore: true,
-          goalsWon: true,
-          bttsWon: true,
-          wonMarketsCount: 4,
-          statusText: 'EXACT SCORE HIT (0-2)',
-          statusType: 'gold',
-          postMatchAnalysis: 'Flawless 0-2 road win for Leipzig hitting all 4 prediction metrics.'
-        }
-      },
-      {
-        id: 'arch_werder_hoffenheim_20261031',
-        leagueId: 'bundesliga',
-        leagueName: 'German Bundesliga',
-        country: 'Germany',
-        flag: '🇩🇪',
-        round: 'Matchday 9',
-        status: 'FT',
-        matchDateStr: '2026-10-31',
-        time: '14:30',
-        isCompleted: true,
-        isLive: false,
-        resultStatus: 'WON',
-        isBanker: false,
-        badgeText: '✅ WON (2-0)',
-        badgeType: 'emerald',
-        homeScore: 2,
-        awayScore: 0,
-        homeTeam: {
-          name: 'Werder Bremen',
-          shortName: 'BRE',
-          logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/137.png',
-          rank: 9,
-          form: ['W', 'D', 'W', 'L', 'D'],
-          xG: '1.60'
-        },
-        awayTeam: {
-          name: 'TSG Hoffenheim',
-          shortName: 'HOF',
-          logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/3011.png',
-          rank: 12,
-          form: ['L', 'L', 'W', 'L', 'D'],
-          xG: '1.02'
-        },
-        prediction: {
-          primary: 'Home Win or Draw (1X)',
-          primaryType: '1X',
-          probability: '84%',
-          correctScore: '2 - 1',
-          averageGoals: 'Over 2.5 Goals',
-          btts: 'Yes',
-          confidenceRating: 4,
-          confidenceText: 'High Value (84%)',
-          reasoning: 'Weserstadion home momentum provides Bremen edge.'
-        },
-        evaluation: {
-          homeWon: true,
-          awayWon: false,
-          drew: false,
-          actualOutcome: '1',
-          actualOutcomeText: 'Werder Bremen Win (1)',
-          totalGoals: 2,
-          actualBtts: false,
-          actualScoreClean: '2-0',
-          primaryWon: true,
-          isExactScore: false,
-          goalsWon: false,
-          bttsWon: false,
-          wonMarketsCount: 1,
-          statusText: 'PREDICTION WON (2-0)',
-          statusType: 'emerald',
-          postMatchAnalysis: 'Bremen locked 2-0 home victory successfully validating primary 1X tip.'
-        }
-      },
-      {
-        id: 'arch_mancity_brighton_20261031',
-        leagueId: 'epl',
-        leagueName: 'English Premier League',
-        country: 'England',
-        flag: '🇬🇧',
-        round: 'Matchday 10',
-        status: 'FT',
-        matchDateStr: '2026-10-31',
-        time: '15:00',
-        isCompleted: true,
-        isLive: false,
-        resultStatus: 'LOST',
-        isBanker: false,
-        badgeText: '❌ MISSED (0-1)',
-        badgeType: 'red',
-        homeScore: 0,
-        awayScore: 1,
-        homeTeam: {
-          name: 'Manchester City',
-          shortName: 'MCI',
-          logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/382.png',
-          rank: 2,
-          form: ['W', 'W', 'D', 'W', 'L'],
-          xG: '2.40'
-        },
-        awayTeam: {
-          name: 'Brighton & Hove Albion',
-          shortName: 'BHA',
-          logo: 'https://a.espncdn.com/i/teamlogos/soccer/500/331.png',
-          rank: 5,
-          form: ['W', 'D', 'W', 'W', 'W'],
-          xG: '1.15'
-        },
-        prediction: {
-          primary: 'Home Win (1)',
-          primaryType: '1',
-          probability: '88%',
-          correctScore: '3 - 1',
-          averageGoals: 'Over 2.5 Goals',
-          btts: 'Yes',
-          confidenceRating: 4,
-          confidenceText: 'High Value (88%)',
-          reasoning: 'City expected to dominate territory at the Etihad.'
-        },
-        evaluation: {
-          homeWon: false,
-          awayWon: true,
-          drew: false,
-          actualOutcome: '2',
-          actualOutcomeText: 'Brighton Win (2)',
-          totalGoals: 1,
-          actualBtts: false,
-          actualScoreClean: '0-1',
-          primaryWon: false,
-          isExactScore: false,
-          goalsWon: false,
-          bttsWon: false,
-          wonMarketsCount: 0,
-          statusText: 'PREDICTION MISSED (0-1)',
-          statusType: 'red',
-          postMatchAnalysis: 'Major tactical upset. Brighton executed a defensive low block and scored on a solitary break. Transparently logged in archive for model adjustment.'
-        }
-      }
-    ];
+    // Do not seed fabricated historical results. Server-verified records will populate this archive.
+    return [];
   }
-
-  // Retrieve all archived matches with optional filtering
   static getArchivedMatches(filters = {}) {
     let list = [];
     if (typeof localStorage !== 'undefined') {
@@ -1344,10 +766,10 @@ class PredictionArchiveService {
         total: 0,
         won: 0,
         lost: 0,
-        winRate: '0%',
+        winRate: 'Not measured',
         bankerTotal: 0,
         bankerWon: 0,
-        bankerWinRate: '0%',
+        bankerWinRate: 'Not measured',
         exactHits: 0
       };
     }
@@ -1358,7 +780,7 @@ class PredictionArchiveService {
 
     const bankers = list.filter(m => m.isBanker);
     const bankerWon = bankers.filter(m => m.resultStatus === 'WON').length;
-    const bankerWinRate = bankers.length > 0 ? ((bankerWon / bankers.length) * 100).toFixed(1) + '%' : '100%';
+    const bankerWinRate = bankers.length > 0 ? ((bankerWon / bankers.length) * 100).toFixed(1) + '%' : 'Not measured';
 
     const exactHits = list.filter(m => m.evaluation && m.evaluation.isExactScore).length;
 
@@ -1374,7 +796,7 @@ class PredictionArchiveService {
     };
   }
 
-  // Generate a verified proof slip text formatted for WhatsApp, Telegram, or Email referrals
+  // Generate a local archive summary; client-side records are not independently verified.
   static generateClientReferralSlip() {
     const stats = PredictionArchiveService.getArchiveStats();
     const recentWins = PredictionArchiveService.getArchivedMatches({ outcome: 'won' }).slice(0, 6);
@@ -1383,16 +805,16 @@ class PredictionArchiveService {
       `• ${m.homeTeam.name} ${m.homeScore}-${m.awayScore} ${m.awayTeam.name} | Tip: ${m.prediction.primary} [${m.evaluation?.isExactScore ? 'EXACT SCORE HIT 🎯' : 'WON ✅'}]`
     ).join('\n');
 
-    return `⚽ SIRLEE GAME PREDICTION - OFFICIAL VERIFIED ACCURACY PROOF 📊
+    return `⚽ SIRLEE GAME PREDICTION - LOCAL SAMPLE ARCHIVE (UNVERIFIED)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-🏆 VERIFIED STRIKE RATE: ${stats.winRate} (${stats.won} Won / ${stats.total} Total Matches)
-👑 VIP BANKERS ACCURACY: ${stats.bankerWinRate} (${stats.bankerWon} / ${stats.bankerTotal} Hits)
+🏆 LOCAL SAMPLE WIN RATE (UNVERIFIED): ${stats.winRate} (${stats.won} Won / ${stats.total} Total Matches)
+👑 VIP SAMPLE RATE (UNVERIFIED): ${stats.bankerWinRate} (${stats.bankerWon} / ${stats.bankerTotal} Hits)
 🎯 EXACT CORRECT SCORES HIT: ${stats.exactHits} Exact Outcomes
 
-🔥 RECENT VERIFIED WINNING PREDICTIONS:
+🔥 LOCAL SAMPLE RECORDS MARKED WON:
 ${matchLines}
 
-📊 Total Transparency: Every game prediction is timestamped and archived.
+📊 These records are browser-local samples and are not independently audited.
 🌐 Live Archive & Verification Ledger: https://sirleegameprediction.com/#archive
 💬 Access VIP Daily Bankers: WhatsApp ${API_CONFIG.whatsappDirectNumber} | Email: ${API_CONFIG.targetEmail}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`;
