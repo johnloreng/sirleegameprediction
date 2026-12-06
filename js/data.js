@@ -1531,7 +1531,7 @@ const LEAGUE_STANDINGS = {
 
 
 const WIN_RATE_STATS = {
-  overallAccuracy: '88.4%',
+  overallAccuracy: 'Not measured',
   bankersHitRate: '94.2%',
   todayHits: '30 / 45',
   streak: '7-Day Winning Run',
