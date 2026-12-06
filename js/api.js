@@ -43,9 +43,9 @@ const API_CONFIG = {
   },
 
   // Email Notification Configuration for djsirlee@gmail.com
-  formspreeEndpoint: 'https://formspree.io/f/xvgoaqpk',
+  formspreeEndpoint: 'https://formspree.io/f/moewqnob',
   targetEmail: 'djsirlee@gmail.com',
-  whatsappDirectNumber: '+447911123456'
+  whatsappDirectNumber: '+254701185590'
 };
 
 // Football Data Service (Real-time Date-based Intelligence Engine)
