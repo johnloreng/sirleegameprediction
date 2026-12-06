@@ -1029,7 +1029,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <h4 class="font-heading font-bold text-sm md:text-base text-white truncate max-w-[120px]">${m.homeTeam.name}</h4>
             <div class="flex items-center gap-1 mt-1">${formBadgesHome}</div>
-            <span class="text-[10px] text-slate-400 mt-1">${m.homeTeam.record ? m.homeTeam.record : `Rank #${m.homeTeam.rank}`} (xG: ${m.homeTeam.xG})</span>
+            <span class="text-[10px] text-slate-400 mt-1">${m.homeTeam.record || (m.homeTeam.rank ? `Rank #${m.homeTeam.rank}` : 'Rank unavailable')} (xG: ${m.homeTeam.xG ?? '—'})</span>
           </div>
 
           <!-- VS / Score Center -->
@@ -1056,7 +1056,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <h4 class="font-heading font-bold text-sm md:text-base text-white truncate max-w-[120px]">${m.awayTeam.name}</h4>
             <div class="flex items-center gap-1 mt-1">${formBadgesAway}</div>
-            <span class="text-[10px] text-slate-400 mt-1">${m.awayTeam.record ? m.awayTeam.record : `Rank #${m.awayTeam.rank}`} (xG: ${m.awayTeam.xG})</span>
+            <span class="text-[10px] text-slate-400 mt-1">${m.awayTeam.record || (m.awayTeam.rank ? `Rank #${m.awayTeam.rank}` : 'Rank unavailable')} (xG: ${m.awayTeam.xG ?? '—'})</span>
           </div>
         </div>
 
@@ -1567,13 +1567,13 @@ document.addEventListener('DOMContentLoaded', () => {
             <img src="${match.homeTeam.logo}" alt="${match.homeTeam.name}" class="w-12 h-12 object-contain">
             <div>
               <h4 class="font-bold text-white text-sm">${match.homeTeam.name}</h4>
-              <span class="text-xs text-slate-400">xG: ${match.homeTeam.xG} • Rank #${match.homeTeam.rank}</span>
+              <span class="text-xs text-slate-400">xG: ${match.homeTeam.xG ?? '—'} • Rank ${match.homeTeam.rank ?? '—'}</span>
             </div>
           </div>
           <div class="flex items-center gap-3 justify-end text-right">
             <div>
               <h4 class="font-bold text-white text-sm">${match.awayTeam.name}</h4>
-              <span class="text-xs text-slate-400">xG: ${match.awayTeam.xG} • Rank #${match.awayTeam.rank}</span>
+              <span class="text-xs text-slate-400">xG: ${match.awayTeam.xG ?? '—'} • Rank ${match.awayTeam.rank ?? '—'}</span>
             </div>
             <img src="${match.awayTeam.logo}" alt="${match.awayTeam.name}" class="w-12 h-12 object-contain">
           </div>
