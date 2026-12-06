@@ -27,4 +27,5 @@ app.include_router(health_router, prefix="/api/v1")
 
 @app.get("/", include_in_schema=False)
 def root() -> dict[str, str]:
-    return {"name": settings.app_name, "docs": "/docs" if settings.app_env != "production" else "disabled"}
+    docs_path = "/docs" if settings.app_env != "production" else "disabled"
+    return {"name": settings.app_name, "docs": docs_path}
