@@ -910,10 +910,10 @@ document.addEventListener('DOMContentLoaded', () => {
               <span class="text-base">🎯</span>
               <div>
                 <span class="font-extrabold text-amber-300 block">EXACT SCORE HIT: ${m.homeScore} - ${m.awayScore}</span>
-                <span class="text-[10px] text-slate-300">100% Analytical Forecast Accuracy</span>
+                <span class="text-[10px] text-slate-300">Local sample — not verified</span>
               </div>
             </div>
-            <span class="font-mono font-bold text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded-full border border-amber-500/40 text-[10px]">VERIFIED WIN</span>
+            <span class="font-mono font-bold text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded-full border border-amber-500/40 text-[10px]">SAMPLE RECORD — UNVERIFIED</span>
           </div>
         `;
       } else if (isWon) {
@@ -926,7 +926,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span class="text-[10px] text-slate-300">Final Full Time Result: ${m.homeScore} - ${m.awayScore}</span>
               </div>
             </div>
-            <span class="font-mono font-bold text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded-full border border-emerald-500/40 text-[10px]">VERIFIED WIN</span>
+            <span class="font-mono font-bold text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded-full border border-emerald-500/40 text-[10px]">SAMPLE RECORD — UNVERIFIED</span>
           </div>
         `;
       } else {
@@ -1029,7 +1029,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <h4 class="font-heading font-bold text-sm md:text-base text-white truncate max-w-[120px]">${m.homeTeam.name}</h4>
             <div class="flex items-center gap-1 mt-1">${formBadgesHome}</div>
-            <span class="text-[10px] text-slate-400 mt-1">${m.homeTeam.record ? m.homeTeam.record : `Rank #${m.homeTeam.rank}`} (xG: ${m.homeTeam.xG})</span>
+            <span class="text-[10px] text-slate-400 mt-1">${m.homeTeam.record ? m.homeTeam.record : `${m.homeTeam.rank ? `Rank #${m.homeTeam.rank}` : 'Rank unavailable'}`} (xG: ${m.homeTeam.xG ?? 'Not available'})</span>
           </div>
 
           <!-- VS / Score Center -->
@@ -1056,7 +1056,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <h4 class="font-heading font-bold text-sm md:text-base text-white truncate max-w-[120px]">${m.awayTeam.name}</h4>
             <div class="flex items-center gap-1 mt-1">${formBadgesAway}</div>
-            <span class="text-[10px] text-slate-400 mt-1">${m.awayTeam.record ? m.awayTeam.record : `Rank #${m.awayTeam.rank}`} (xG: ${m.awayTeam.xG})</span>
+            <span class="text-[10px] text-slate-400 mt-1">${m.awayTeam.record ? m.awayTeam.record : `${m.awayTeam.rank ? `Rank #${m.awayTeam.rank}` : 'Rank unavailable'}`} (xG: ${m.awayTeam.xG ?? 'Not available'})</span>
           </div>
         </div>
 
@@ -1146,10 +1146,10 @@ document.addEventListener('DOMContentLoaded', () => {
               els.btnCopyReferralSlip.innerHTML = originalText;
             }, 2500);
           }).catch(() => {
-            prompt('Copy this verified client referral slip:', slip);
+            prompt('Copy this local sample summary:', slip);
           });
         } else {
-          prompt('Copy this verified client referral slip:', slip);
+          prompt('Copy this local sample summary:', slip);
         }
       });
     }
@@ -1163,7 +1163,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 3. Email share link
     if (els.btnEmailProof && window.PredictionArchiveService) {
       const slip = window.PredictionArchiveService.generateClientReferralSlip();
-      els.btnEmailProof.href = `mailto:?subject=${encodeURIComponent('SirLee Game Prediction - Verified Proof Slip')}&body=${encodeURIComponent(slip)}`;
+      els.btnEmailProof.href = `mailto:?subject=${encodeURIComponent('SirLee Game Prediction - Local Sample Archive')}&body=${encodeURIComponent(slip)}`;
     }
 
     // 4. Archive outcome filter pills (All, Won, Missed, Banker, Exact)
@@ -1213,7 +1213,7 @@ document.addEventListener('DOMContentLoaded', () => {
       els.btnShareWhatsappProof.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(slip)}`;
     }
     if (els.btnEmailProof) {
-      els.btnEmailProof.href = `mailto:?subject=${encodeURIComponent('SirLee Game Prediction - Verified Proof Slip')}&body=${encodeURIComponent(slip)}`;
+      els.btnEmailProof.href = `mailto:?subject=${encodeURIComponent('SirLee Game Prediction - Local Sample Archive')}&body=${encodeURIComponent(slip)}`;
     }
   }
 
@@ -1229,7 +1229,7 @@ document.addEventListener('DOMContentLoaded', () => {
     state.archivedMatches = matches;
 
     if (els.archiveFilterCountBadge) {
-      els.archiveFilterCountBadge.textContent = `Showing ${matches.length} Verified Games`;
+      els.archiveFilterCountBadge.textContent = `Showing ${matches.length} local sample records`;
     }
 
     if (matches.length === 0) {
@@ -1567,13 +1567,13 @@ document.addEventListener('DOMContentLoaded', () => {
             <img src="${match.homeTeam.logo}" alt="${match.homeTeam.name}" class="w-12 h-12 object-contain">
             <div>
               <h4 class="font-bold text-white text-sm">${match.homeTeam.name}</h4>
-              <span class="text-xs text-slate-400">xG: ${match.homeTeam.xG} • Rank #${match.homeTeam.rank}</span>
+              <span class="text-xs text-slate-400">xG: ${match.homeTeam.xG ?? 'Not available'} • Rank #${match.homeTeam.rank}</span>
             </div>
           </div>
           <div class="flex items-center gap-3 justify-end text-right">
             <div>
               <h4 class="font-bold text-white text-sm">${match.awayTeam.name}</h4>
-              <span class="text-xs text-slate-400">xG: ${match.awayTeam.xG} • Rank #${match.awayTeam.rank}</span>
+              <span class="text-xs text-slate-400">xG: ${match.awayTeam.xG ?? 'Not available'} • Rank #${match.awayTeam.rank}</span>
             </div>
             <img src="${match.awayTeam.logo}" alt="${match.awayTeam.name}" class="w-12 h-12 object-contain">
           </div>
@@ -1670,7 +1670,7 @@ document.addEventListener('DOMContentLoaded', () => {
       navigator.share(shareData).catch(() => {});
     } else {
       navigator.clipboard.writeText(`${shareData.text}\n${shareData.url}`).then(() => {
-        alert('Prediction & verified score copied to clipboard!');
+        alert('Prediction & sample record copied to clipboard!');
       }).catch(() => {
         alert('Tip: ' + shareData.text);
       });
