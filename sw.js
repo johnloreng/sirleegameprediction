@@ -61,6 +61,9 @@ self.addEventListener('fetch', (event) => {
   // Skip browser-extension or chrome-extension schemes
   if (!url.protocol.startsWith('http')) return;
 
+  // Never cache backend API responses; account and subscription data must stay private.
+  if (url.pathname.startsWith('/api/')) return;
+
   // Local assets cache-first strategy
   if (url.origin === location.origin) {
     event.respondWith(
@@ -97,21 +100,18 @@ self.addEventListener('fetch', (event) => {
       })
     );
   } else {
-    // External resources (CDNs, fonts): Network first, fallback to cache
+    // Cache only static external assets, never API/data responses.
+    if (!['style', 'script', 'image', 'font'].includes(event.request.destination)) return;
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          if (response && response.status === 200) {
-            const responseToCache = response.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, responseToCache);
-            });
+          const cacheControl = response.headers.get('Cache-Control') || '';
+          if (response && response.status === 200 && !/private|no-store/i.test(cacheControl)) {
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, response.clone()));
           }
           return response;
         })
-        .catch(() => {
-          return caches.match(event.request);
-        })
+        .catch(() => caches.match(event.request))
     );
   }
 });
