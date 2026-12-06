@@ -5,8 +5,6 @@ Revises:
 Create Date: 2026-12-06
 """
 
-from alembic import op
-
 revision = "0001_initial_schema"
 down_revision = None
 branch_labels = None
