@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from backend.app.api.football_data import router as football_data_router
 from backend.app.api.health import router as health_router
 from backend.app.core.config import Settings, get_settings
 
@@ -11,7 +12,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     is_development = config.app_env.lower() == "development"
     application = FastAPI(
         title=config.app_name,
-        version="0.1.0",
+        version="0.2.0",
         docs_url="/docs" if is_development else None,
         redoc_url="/redoc" if is_development else None,
         openapi_url="/openapi.json" if is_development else None,
@@ -25,6 +26,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
     )
     application.include_router(health_router)
+    application.include_router(football_data_router)
     return application
 
 
