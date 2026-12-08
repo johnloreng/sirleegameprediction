@@ -1,5 +1,7 @@
 """Provider-neutral response schemas used by SirLee's public API."""
+
 from pydantic import BaseModel
+
 
 class CompetitionOut(BaseModel):
     id: int
@@ -12,10 +14,12 @@ class CompetitionOut(BaseModel):
     current_season_start: str | None = None
     current_season_end: str | None = None
 
+
 class CompetitionListOut(BaseModel):
     count: int
     competitions: list[CompetitionOut]
     source: str = "football-data.org"
+
 
 class TeamSummary(BaseModel):
     id: int | None = None
@@ -24,9 +28,11 @@ class TeamSummary(BaseModel):
     tla: str | None = None
     crest: str | None = None
 
+
 class MatchScore(BaseModel):
     home: int | None = None
     away: int | None = None
+
 
 class MatchOut(BaseModel):
     id: int
@@ -41,6 +47,7 @@ class MatchOut(BaseModel):
     home_team: TeamSummary
     away_team: TeamSummary
     full_time_score: MatchScore
+
 
 class MatchListOut(BaseModel):
     count: int

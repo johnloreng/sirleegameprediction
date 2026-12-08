@@ -22,9 +22,7 @@ def test_readiness_fails_closed_without_database(client: TestClient) -> None:
     }
 
 
-def test_readiness_succeeds_when_database_check_passes(
-    client: TestClient, monkeypatch
-) -> None:
+def test_readiness_succeeds_when_database_check_passes(client: TestClient, monkeypatch) -> None:
     monkeypatch.setattr(health, "database_is_ready", lambda database_url: True)
     response = client.get("/ready")
     assert response.status_code == 200
